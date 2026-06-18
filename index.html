@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Platform Atlas - How our systems work</title>
+<link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+
+  <header id="topnav">
+    <div class="wordmark" data-nav="Home"><span class="dot"></span>Platform Atlas</div>
+    <nav>
+      <button data-nav="Home">Home</button>
+      <button data-nav="Ecosystem">Ecosystem</button>
+      <button data-nav="ClassIq">ClassIQ</button>
+      <button data-nav="DocuWeave">DocuWeave</button>
+      <button data-nav="Guardium">Guardium</button>
+      <button data-nav="TownPlanner">Town-Planner</button>
+    </nav>
+  </header>
+
+  <div id="game-container"></div>
+
+  <div id="loader">
+    <div class="ring"></div>
+    <div class="label">Loading Platform Atlas&hellip;</div>
+  </div>
+
+  <div id="modal-overlay">
+    <div id="modal-box">
+      <button id="modal-close" aria-label="Close">&times;</button>
+      <p class="modal-eyebrow">How it works</p>
+      <h3 id="modal-title"></h3>
+      <div id="modal-mermaid"></div>
+      <p id="modal-caption"></p>
+    </div>
+  </div>
+
+  <script src="libs/phaser.min.js"></script>
+  <script src="libs/mermaid.min.js"></script>
+
+  <script src="src/data/content.js"></script>
+  <script src="src/ui/modal.js"></script>
+  <script src="src/ui/nav.js"></script>
+  <script src="src/ui/chrome.js"></script>
+
+  <script src="src/scenes/BootScene.js"></script>
+  <script src="src/scenes/HomeScene.js"></script>
+  <script src="src/scenes/EcosystemScene.js"></script>
+  <script src="src/scenes/ClassIqScene.js"></script>
+  <script src="src/scenes/DocuWeaveScene.js"></script>
+  <script src="src/scenes/GuardiumScene.js"></script>
+  <script src="src/scenes/TownPlannerScene.js"></script>
+
+  <script src="src/main.js"></script>
+</body>
+</html>
