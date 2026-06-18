@@ -51,7 +51,7 @@ class HomeScene extends Phaser.Scene {
     }).setOrigin(0.5);
 
     // App cards.
-    const keys = ["classiq", "docuweave", "guardium", "townplanner"];
+    const keys = ["docuweave", "guardium", "townplanner"];
     const cardW = 270, cardH = 230, gap = 30;
     const totalW = keys.length * cardW + (keys.length - 1) * gap;
     const startX = (C.GAME_W - totalW) / 2 + cardW / 2;

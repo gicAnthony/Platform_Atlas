@@ -22,7 +22,6 @@
       BootScene,
       HomeScene,
       EcosystemScene,
-      ClassIqScene,
       DocuWeaveScene,
       GuardiumScene,
       TownPlannerScene,

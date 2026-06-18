@@ -1,5 +1,5 @@
 // Shared visual "chrome" for every app scene: heading, side caption panel,
-// CTA button and "How it works" button. Keeps the four app scenes focused
+// CTA button and "How it works" button. Keeps the three app scenes focused
 // on just their simulation logic.
 window.PA_CHROME = (function () {
   const COLORS = {
@@ -214,43 +214,49 @@ window.PA_CHROME = (function () {
 
     cursorY += insightH + 18;
 
-    const controlsY = GAME_H - 178;
-    const ctaBtn = makeButton(scene, PANEL_X + PANEL_W / 2, controlsY + 30, PANEL_W - 56, 46, content.cta || "Try it", { filled: true });
+    const controlsY = GAME_H - 206;
+    const ctaBtn = makeButton(scene, PANEL_X + PANEL_W / 2, controlsY + 28, PANEL_W - 56, 46, content.cta || "Try it", { filled: true });
 
-    const secondaryCount = 1
-      + (content.decisionMatrix ? 1 : 0)
-      + (content.functionalities ? 1 : 0)
-      + (content.useCases ? 1 : 0);
-    const secondaryGap = 10;
-    const secondaryBtnW = secondaryCount > 1
-      ? (PANEL_W - 56 - secondaryGap * (secondaryCount - 1)) / secondaryCount
-      : PANEL_W - 56;
-    const secondaryStartX = PANEL_X + 28 + secondaryBtnW / 2;
-    const secondaryFont = secondaryCount >= 4 ? "13px" : "15px";
-    let secondaryIndex = 0;
-    const nextSecondaryX = () => secondaryStartX + (secondaryBtnW + secondaryGap) * secondaryIndex++;
-    const secondaryOpts = (delay) => ({ filled: false, delay, fontSize: secondaryFont });
-    const howBtn = makeButton(scene, nextSecondaryX(), controlsY + 90, secondaryBtnW, 42, "Diagram", secondaryOpts(60));
+    // Secondary actions open the supporting modals. Built as a spec list so the
+    // set can grow (Overview, Diagram, Strategy, Functions, Use Cases) and wrap
+    // into a tidy grid of up to three buttons per row, last row centred.
+    const secondary = [];
+    if (content.overview) {
+      secondary.push({ label: "Overview", onClick: () =>
+        window.PA_MODAL.openOverview(content.title + " - overview", content.overview, content.overviewCaption) });
+    }
+    secondary.push({ label: "Diagram", onClick: () =>
+      window.PA_MODAL.open(content.title + " - how it works", content.mermaid, content.modalCaption) });
     if (content.decisionMatrix) {
-      const matrixBtn = makeButton(scene, nextSecondaryX(), controlsY + 90, secondaryBtnW, 42, "Strategy", secondaryOpts(90));
-      matrixBtn.button.on("pointerdown", () => {
-        window.PA_MODAL.openMatrix(content.title + " - strategy visual", content.decisionMatrix, content.decisionCaption);
-      });
+      secondary.push({ label: "Strategy", onClick: () =>
+        window.PA_MODAL.openMatrix(content.title + " - strategy visual", content.decisionMatrix, content.decisionCaption) });
     }
     if (content.functionalities) {
-      const funcsBtn = makeButton(scene, nextSecondaryX(), controlsY + 90, secondaryBtnW, 42, "Functions", secondaryOpts(120));
-      funcsBtn.button.on("pointerdown", () => {
-        window.PA_MODAL.openFunctionalities(content.title + " - functionality list", content.functionalities, content.functionalitiesCaption);
-      });
+      secondary.push({ label: "Functions", onClick: () =>
+        window.PA_MODAL.openFunctionalities(content.title + " - functionality list", content.functionalities, content.functionalitiesCaption) });
     }
     if (content.useCases) {
-      const useBtn = makeButton(scene, nextSecondaryX(), controlsY + 90, secondaryBtnW, 42, "Use Cases", secondaryOpts(150));
-      useBtn.button.on("pointerdown", () => {
-        window.PA_MODAL.openUseCases(content.title + " - use cases", content.useCases, content.useCasesCaption);
-      });
+      secondary.push({ label: "Use Cases", onClick: () =>
+        window.PA_MODAL.openUseCases(content.title + " - use cases", content.useCases, content.useCasesCaption) });
     }
-    howBtn.button.on("pointerdown", () => {
-      window.PA_MODAL.open(content.title + " - how it works", content.mermaid, content.modalCaption);
+
+    const perRow = Math.min(3, secondary.length);
+    const secGap = 10;
+    const secRowGap = 8;
+    const secBtnW = perRow > 0 ? (PANEL_W - 56 - secGap * (perRow - 1)) / perRow : PANEL_W - 56;
+    const secBtnH = 40;
+    const secFont = perRow >= 3 ? "13px" : "15px";
+    const secTop = controlsY + 74;
+    secondary.forEach((spec, i) => {
+      const row = Math.floor(i / perRow);
+      const col = i % perRow;
+      const countInRow = Math.min(perRow, secondary.length - row * perRow);
+      const rowW = countInRow * secBtnW + (countInRow - 1) * secGap;
+      const rowStartX = PANEL_X + 28 + (PANEL_W - 56 - rowW) / 2 + secBtnW / 2;
+      const x = rowStartX + col * (secBtnW + secGap);
+      const y = secTop + row * (secBtnH + secRowGap);
+      const btn = makeButton(scene, x, y, secBtnW, secBtnH, spec.label, { filled: false, delay: 60 + i * 30, fontSize: secFont });
+      btn.button.on("pointerdown", spec.onClick);
     });
 
     const backTxt = scene.add.text(PANEL_X + 28, GAME_H - 46, "< Back to Ecosystem", {

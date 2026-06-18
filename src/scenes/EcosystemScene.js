@@ -1,4 +1,4 @@
-// Spring-physics node graph: four app nodes tethered to a central Guardium
+// Spring-physics node graph: app nodes tethered to a central Guardium
 // hub. Dragging a node stretches the spring and it settles back, the physical
 // metaphor for "every app answers to the same identity/access check."
 class EcosystemScene extends Phaser.Scene {
@@ -120,7 +120,7 @@ class EcosystemScene extends Phaser.Scene {
     }).setOrigin(0.5);
 
     const radius = 220;
-    const apps = ["classiq", "docuweave", "townplanner"];
+    const apps = ["docuweave", "townplanner"];
     this.nodeLabels = [];
     this.nodeBodies = [];
     this.constraints = [];

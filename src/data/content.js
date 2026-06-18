@@ -2,7 +2,7 @@
 window.PA_CONTENT = {
   home: {
     eyebrow: "Platform Atlas",
-    headline: "Four systems. One digital enterprise.",
+    headline: "Three systems. One digital enterprise.",
     sub: "An interactive tour of how our platforms actually work - no jargon, just the real-world idea behind each one.",
   },
 
@@ -10,24 +10,20 @@ window.PA_CONTENT = {
     title: "How the pieces connect",
     tagline: "Every app answers to one gatekeeper.",
     body: [
-      "ClassIQ, DocuWeave and Town-Planner each do very different jobs: teaching, document digitisation, and city planning.",
-      "Before any of them lets a person do anything, they all ask the same question to the same place: Guardium.",
+      "DocuWeave and Town-Planner do very different jobs: document digitisation and city planning.",
+      "Before either of them lets a person do anything, they both ask the same question to the same place: Guardium.",
       "Drag any node below. It always settles back toward the centre. That is the relationship: every app is tethered to identity and access control.",
     ],
     portfolio: [
-      { app: "ClassIQ", state: "Learning operations", next: "Production persistence and integrations" },
       { app: "DocuWeave", state: "Document-to-interactive digitisation", next: "Richer workflow execution and tender/contract automation" },
       { app: "Town-Planner", state: "Planning decisions", next: "Infrastructure hardening and richer simulations" },
-      { app: "Guardium", state: "Shared trust layer", next: "Cutover, migration and decommissioning" },
+      { app: "Guardium", state: "Shared trust layer", next: "Supply-chain app enrolment, migration and cutover" },
     ],
     mermaid: `graph LR
-  U["Someone using an app"] --> A1["ClassIQ"]
-  U --> A2["DocuWeave"]
+  U["Someone using an app"] --> A2["DocuWeave"]
   U --> A3["Town-Planner"]
-  A1 --> G["Guardium checks identity<br/>and permissions"]
-  A2 --> G
+  A2 --> G["Guardium checks identity<br/>and permissions"]
   A3 --> G
-  G -- allowed --> A1
   G -- allowed --> A2
   G -- allowed --> A3`,
     modalCaption: "Simplified view: every app delegates the identity and permission question to Guardium before acting.",
@@ -37,70 +33,17 @@ window.PA_CONTENT = {
       { area: "Production focus", chosen: "Persistence, integrations and infrastructure hardening", over: "More screens before operational proof", why: "The current portfolio already has strong surfaces. The next value is reliability.", tradeoff: "Visible feature growth slows while foundations are strengthened.", scores: { fit: 91, speed: 74, risk: 88 } },
       { area: "Stakeholder reporting", chosen: "Show maturity, risks and dependencies openly", over: "Only showing polished demos", why: "Leadership needs to see what is built, what is live, and what still carries risk.", tradeoff: "Gaps become more visible, but planning quality improves.", scores: { fit: 86, speed: 90, risk: 81 } },
     ],
-    functionalitiesCaption: "The platform-level capabilities shown across the four applications.",
+    functionalitiesCaption: "The platform-level capabilities shown across the three applications.",
     functionalities: [
       { title: "Shared platform", items: ["Single identity and access layer through Guardium", "Architecture diagrams for non-technical stakeholders", "Strategy visuals for tradeoff conversations", "Maturity reporting by app"] },
-      { title: "Business workflows", items: ["Learning journey from enrolment to credential", "Document digitisation and approval workflows", "Planning proposal simulation and decision evidence", "Access governance and audit trails"] },
+      { title: "Business workflows", items: ["Document digitisation and approval workflows", "Planning proposal simulation and decision evidence", "Access governance and audit trails"] },
       { title: "Strategic reporting", items: ["Current-state and next-state summaries", "Portfolio dependency visibility", "Risk and readiness language for leadership", "Plain-English glossary and stakeholder framing"] },
     ],
-    useCasesCaption: "Real situations where the four apps work as one platform rather than four tools.",
+    useCasesCaption: "Real situations where the three apps work as one platform rather than three tools.",
     useCases: [
-      { persona: "New employee, day one", trigger: "A planner joins and needs the right tools - and nothing more.", journey: ["Provisioned in Guardium", "Single sign-on", "Scoped app access", "Productive on day one"], outcome: "Onboarding is one identity decision, not four separate account setups.", metric: { value: "4 apps", label: "one identity" } },
-      { persona: "End-to-end workflow", trigger: "A tender becomes a planning decision that trained staff must act on.", journey: ["DocuWeave digitises the tender", "Town-Planner assesses impact", "ClassIQ upskills reviewers", "Guardium governs every step"], outcome: "The apps combine into one governed business flow instead of disconnected islands.", metric: { value: "1 flow", label: "four systems" } },
-      { persona: "Leadership oversight", trigger: "An executive needs maturity, risk and dependencies at a glance.", journey: ["Review portfolio status", "Inspect strategy tradeoffs", "See app dependencies", "Plan next investment"], outcome: "Decisions rest on shared evidence, not four siloed status decks.", metric: { value: "1 view", label: "whole portfolio" } },
-    ],
-  },
-
-  classiq: {
-    key: "ClassIq",
-    title: "ClassIQ",
-    tagline: "The Learning Conveyor",
-    summary: "Courses, assessments and credentials.",
-    nodeColor: 0xf5a623,
-    body: [
-      "ClassIQ is an e-learning platform: courses, assessments, credentials, mentorship and career support in one place.",
-      "Think of every learner as moving along a conveyor belt: they enrol, learn, get assessed, and once they pass, receive a credential they can show an employer.",
-      "Click below to send a learner down the belt and watch how activity becomes trusted proof.",
-    ],
-    maturity: "Product foundation",
-    currentState: "Broad learning product with many operational workspaces.",
-    nextDirection: "Production persistence, identity, notifications, employer links and reporting.",
-    defaultInsight: {
-      title: "Learner journey ready",
-      body: "This simulation follows one learner from enrolment to a trusted credential.",
-    },
-    stages: [
-      { title: "1. Enrolment", body: "ClassIQ captures the learner, course, cohort and programme context so delivery starts with a clear record." },
-      { title: "2. Learning activity", body: "The learner moves through content, live sessions, attendance, mentoring and support signals." },
-      { title: "3. Assessment gate", body: "The platform checks evidence before allowing the learner to move from participation to achievement." },
-      { title: "4. Credential issued", body: "A successful learner receives portable proof that can support career and employer outcomes.", tone: "success" },
-    ],
-    cta: "Enrol a learner",
-    mermaid: `graph LR
-  S["Learner signs up"] --> E["Enrols in a course"]
-  E --> L["Works through the material"]
-  L --> AS["Takes the assessment"]
-  AS --> C{"Passed?"}
-  C -- Yes --> CR["Credential issued"]
-  C -- No --> L`,
-    modalCaption: "Behind the scenes this also covers cohorts, mentorship, attendance and career placement. The diagram shows the core path every learner takes.",
-    decisionCaption: "ClassIQ choices for moving from learning-product foundation to production-grade learning operations.",
-    decisionMatrix: [
-      { area: "Learner records", chosen: "Backend-persisted progress, submissions and credentials", over: "Browser-local or fixture-driven learner state", why: "Learning proof must survive refreshes, deployments and audits.", tradeoff: "Requires deeper backend work before adding more visible learning screens.", scores: { fit: 94, speed: 72, risk: 91 } },
-      { area: "Security model", chosen: "Guardium SSO, MFA, roles and tenant access", over: "A separate ClassIQ-only identity model", why: "Academies, instructors and learners need the same governance model as the rest of the platform.", tradeoff: "ClassIQ delivery depends on IAM readiness.", scores: { fit: 90, speed: 77, risk: 89 } },
-      { area: "Outcomes", chosen: "Credential and employer handoff integrations", over: "Static career-services pages", why: "Career impact only becomes measurable when credentials and placements flow into real partner processes.", tradeoff: "Requires external workflows and evidence standards.", scores: { fit: 87, speed: 80, risk: 76 } },
-    ],
-    functionalitiesCaption: "ClassIQ functionality currently represented in the product foundation.",
-    functionalities: [
-      { title: "Learning delivery", items: ["Course catalog and previews", "Learner workspace", "Learning paths", "Live sessions", "Attendance", "Mobile/offline learning surface"] },
-      { title: "Assessment and proof", items: ["Assessments and question banks", "Gradebook", "Submission workbench", "Moderation controls", "Credentials and public verification"] },
-      { title: "Operations", items: ["Cohorts", "Mentorship", "Career services", "Communications command desk", "Learner-success cases", "Outcomes reporting"] },
-    ],
-    useCasesCaption: "Where ClassIQ turns learning activity into proof people can act on.",
-    useCases: [
-      { persona: "Corporate skills academy", trigger: "A training provider runs a 12-week programme for 200 staff across three client companies.", journey: ["Enrol the cohort", "Track sessions & mentoring", "Gate on final assessment", "Issue verifiable credential"], outcome: "Every graduate leaves with employer-verifiable proof, reported per client.", metric: { value: "200", label: "learners / cohort" } },
-      { persona: "Certification body", trigger: "An industry body needs tamper-proof certificates employers can trust without phoning to confirm.", journey: ["Define the assessment", "Run the proctored exam", "Auto-grade & moderate", "Publish public credential"], outcome: "Employers verify a certificate in seconds from a public link.", metric: { value: "0", label: "verification calls" } },
-      { persona: "Employer upskilling team", trigger: "An HR team wants to close skill gaps and see who is ready for promotion.", journey: ["Assign learning paths", "Monitor attendance & progress", "Review outcomes dashboard", "Match to internal roles"], outcome: "Managers see live readiness instead of self-reported training.", metric: { value: "100%", label: "progress visibility" } },
+      { persona: "New employee, day one", trigger: "A planner joins and needs the right tools - and nothing more.", journey: ["Provisioned in Guardium", "Single sign-on", "Scoped app access", "Productive on day one"], outcome: "Onboarding is one identity decision, not three separate account setups.", metric: { value: "3 apps", label: "one identity" } },
+      { persona: "End-to-end workflow", trigger: "A tender becomes a planning decision the council must act on.", journey: ["DocuWeave digitises the tender", "Town-Planner assesses impact", "Guardium governs every step"], outcome: "The apps combine into one governed business flow instead of disconnected islands.", metric: { value: "1 flow", label: "three systems" } },
+      { persona: "Leadership oversight", trigger: "An executive needs maturity, risk and dependencies at a glance.", journey: ["Review portfolio status", "Inspect strategy tradeoffs", "See app dependencies", "Plan next investment"], outcome: "Decisions rest on shared evidence, not siloed status decks.", metric: { value: "1 view", label: "whole portfolio" } },
     ],
   },
 
@@ -110,6 +53,23 @@ window.PA_CONTENT = {
     tagline: "The Interactive Document Factory",
     summary: "Documents converted into workflows, forms and interactives.",
     nodeColor: 0x14406b,
+    overviewCaption: "Where DocuWeave came from, what it has delivered, and what is still outstanding before go-live.",
+    overview: {
+      department: "Supply Chain",
+      businessNeed: "Automate manual, document-heavy Supply Chain processes - starting with tendering.",
+      problem: "The Supply Chain department runs on documents: tenders, contracts and submissions handled by hand and email. They asked for those processes to be automated and turned into governed digital workflows.",
+      timeline: [
+        { date: "12 Feb 2026", title: "Project kickoff", detail: "DocuWeave commissioned by Supply Chain to automate document processes.", state: "done" },
+        { date: "Feb - May 2026", title: "Authoring & intelligence foundation", detail: "Office-style authoring, document intelligence, approvals and automation built out.", state: "done" },
+        { date: "Jun 2026", title: "Tender digitisation underway", detail: "Current focus: turning tender documents into structured interactive workflows.", state: "active" },
+      ],
+      nowFocus: "Digitising tenders - converting tender documents into structured, governed interactive workflows that can be issued, responded to and scored.",
+      outstanding: [
+        { title: "Tender digitisation live", detail: "First-class tender capture, response and evaluation flow.", eta: "31 Jul 2026" },
+        { title: "Server-backed workflow execution", detail: "Richer contract and form automation running on persisted workflows.", eta: "31 Jul 2026" },
+      ],
+      delivery: "31 Jul 2026",
+    },
     body: [
       "DocuWeave turns static business documents into interactive digital processes. A tender, contract, policy or spreadsheet can become a form, approval route, checklist, workflow, or guided interaction.",
       "The value is speed: teams can digitise tenders, contracts, claims, policies and records quickly without rebuilding every process from scratch.",
@@ -163,6 +123,25 @@ window.PA_CONTENT = {
     tagline: "The Security Checkpoint",
     summary: "Identity and access for every app.",
     nodeColor: 0x0b2545,
+    overviewCaption: "Where Guardium came from, the apps already enrolled, and what remains before full cutover.",
+    overview: {
+      department: "IT",
+      businessNeed: "Create a central IAM & governance system that every GIC application uses, instead of each app running its own login and permission logic.",
+      problem: "Identity and access were fragmented across GIC's applications, each with its own login and role logic. IT needed one governed place to decide who can access what, making onboarding, auditing and offboarding consistent across the whole estate.",
+      timeline: [
+        { date: "29 Oct 2025", title: "Programme start", detail: "Central IAM & governance build begins.", state: "done" },
+        { date: "11 May 2026", title: "Core platform completed", detail: "Consolidated IAM surface built and ready for enrolment.", state: "done" },
+        { date: "May 2026", title: "Infrastructure & Commercial apps enrolled", detail: "Infrastructure systems department apps and Commercial systems apps onboarded onto Guardium.", state: "done" },
+        { date: "Jun 2026", title: "Supply Chain enrolment underway", detail: "Current focus: bringing the Supply Chain systems department apps onto the shared trust layer.", state: "active" },
+      ],
+      nowFocus: "Enrolling the Supply Chain systems department apps onto Guardium, alongside finishing crypto and key-management, data migration, real-infrastructure proof and gateway cutover.",
+      outstanding: [
+        { title: "Supply Chain systems apps enrolled", detail: "Next department of apps onboarded onto the shared trust layer.", eta: "In progress" },
+        { title: "Crypto & key-management complete", detail: "Certificates, keys, Kerberos, RADIUS, SMTP and SOPS finished.", eta: "Cutover gate" },
+        { title: "Migration, real-infra proof & gateway cutover", detail: "Data migration, infrastructure proof and routing cutover with soak.", eta: "Cutover gate" },
+      ],
+      delivery: "Phased rollout - Supply Chain enrolment in progress",
+    },
     body: [
       "Guardium is identity and access. It decides who is allowed to log in, and exactly what they are allowed to touch once they are in.",
       "Picture a checkpoint gate: a person approaches, shows their badge, and the gate only swings open if their role allows it. Every attempt is logged.",
@@ -203,7 +182,7 @@ window.PA_CONTENT = {
     ],
     useCasesCaption: "Where one trust layer answers 'who can do what' for the whole platform.",
     useCases: [
-      { persona: "Platform-wide SSO", trigger: "Staff juggle separate logins for ClassIQ, DocuWeave and Town-Planner.", journey: ["Sign in once", "Verify with MFA", "Receive a scoped token", "Reach every app"], outcome: "One identity, one login, consistent permissions across the portfolio.", metric: { value: "1 login", label: "all apps" } },
+      { persona: "Platform-wide SSO", trigger: "Staff juggle separate logins for DocuWeave and Town-Planner.", journey: ["Sign in once", "Verify with MFA", "Receive a scoped token", "Reach every app"], outcome: "One identity, one login, consistent permissions across the portfolio.", metric: { value: "1 login", label: "all apps" } },
       { persona: "Privileged operations", trigger: "An engineer needs temporary admin rights to fix a production incident.", journey: ["Request elevation", "Time-boxed approval", "Perform the task", "Auto-revoke & log"], outcome: "Admin power exists only while needed, and every action is recorded.", metric: { value: "time-boxed", label: "admin access" } },
       { persona: "Compliance & audit", trigger: "An auditor asks who could touch tender data over the last quarter.", journey: ["Open access reviews", "Export decision logs", "Certify entitlements", "Produce evidence pack"], outcome: "Access questions get answered with evidence, not guesswork.", metric: { value: "full trail", label: "every attempt" } },
     ],
@@ -215,6 +194,23 @@ window.PA_CONTENT = {
     tagline: "The City Sandbox",
     summary: "Development proposals, simulated and approved.",
     nodeColor: 0xe08e00,
+    overviewCaption: "Where Town-Planner came from, what the platform already does, and what is still outstanding before go-live.",
+    overview: {
+      department: "Town Planning",
+      businessNeed: "Provide the Town Planning department with a dedicated system to manage development proposals from idea to approved, buildable plan.",
+      problem: "The Town Planning department had no dedicated system for managing development proposals. Capturing, simulating, reviewing and approving plans was handled without a single platform to track the evidence behind each decision.",
+      timeline: [
+        { date: "7 Apr 2026", title: "Project kickoff", detail: "Town-Planner commissioned by Town Planning to provide a planning system.", state: "done" },
+        { date: "Apr - May 2026", title: "Planning platform foundation", detail: "Role-gated planning, proposals, maps, reporting, CAD/GIS and decision flows built.", state: "done" },
+        { date: "Jun 2026", title: "Text-to-CAD agent underway", detail: "Current focus: turning written planning intent into CAD-ready output.", state: "active" },
+      ],
+      nowFocus: "Building the text-to-CAD agent that turns written planning intent into CAD-ready drawings, alongside hardening storage, Vault and simulation depth.",
+      outstanding: [
+        { title: "Text-to-CAD agent delivered", detail: "Natural-language planning intent converted into CAD output.", eta: "31 Jul 2026" },
+        { title: "Infrastructure hardening", detail: "Storage, Vault, CORS and audit evidence stabilised for production.", eta: "31 Jul 2026" },
+      ],
+      delivery: "31 Jul 2026",
+    },
     body: [
       "Town-Planner lets a municipality manage development proposals, from a developer's idea to an approved, buildable plan.",
       "Every proposal lands on a parcel of land, gets simulated for impact, reviewed by the council, and if approved, built.",

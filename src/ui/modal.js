@@ -239,6 +239,81 @@ window.PA_MODAL = (function () {
     overlay.classList.add("open");
   }
 
+  function openOverview(title, overview, caption) {
+    const overlay = document.getElementById("modal-overlay");
+    const titleEl = document.getElementById("modal-title");
+    const captionEl = document.getElementById("modal-caption");
+    const mermaidEl = document.getElementById("modal-mermaid");
+    const ov = overview || {};
+    const timeline = ov.timeline || [];
+    const outstanding = ov.outstanding || [];
+    const stateLabel = { done: "Done", active: "In progress", upcoming: "Planned" };
+
+    titleEl.textContent = title;
+    captionEl.textContent = caption || "";
+    mermaidEl.innerHTML = `
+      <div class="overview-wrap">
+        <div class="overview-hero">
+          <div class="overview-hero-main">
+            <div class="overview-hero-kicker">Requesting department</div>
+            <div class="overview-hero-dept">${escapeHtml(ov.department || "-")}</div>
+            <p class="overview-hero-need">${escapeHtml(ov.businessNeed || "")}</p>
+          </div>
+          <div class="overview-hero-delivery">
+            <span>Target delivery</span>
+            <strong>${escapeHtml(ov.delivery || "TBC")}</strong>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <section class="overview-panel overview-problem">
+            <h4>Original problem statement</h4>
+            <p>${escapeHtml(ov.problem || "")}</p>
+          </section>
+
+          <section class="overview-panel overview-now">
+            <h4>Current status</h4>
+            <p>${escapeHtml(ov.nowFocus || "")}</p>
+          </section>
+        </div>
+
+        <section class="overview-panel">
+          <h4>Historic timeline</h4>
+          <ol class="overview-timeline">
+            ${timeline.map((m) => `
+              <li class="ov-step state-${escapeHtml(m.state || "done")}">
+                <span class="ov-dot"></span>
+                <div class="ov-step-body">
+                  <div class="ov-step-head">
+                    <span class="ov-date">${escapeHtml(m.date || "")}</span>
+                    <span class="ov-tag">${escapeHtml(stateLabel[m.state] || "Done")}</span>
+                  </div>
+                  <div class="ov-step-title">${escapeHtml(m.title || "")}</div>
+                  ${m.detail ? `<p class="ov-step-detail">${escapeHtml(m.detail)}</p>` : ""}
+                </div>
+              </li>
+            `).join("")}
+          </ol>
+        </section>
+
+        <section class="overview-panel">
+          <h4>Outstanding milestones</h4>
+          <div class="overview-outstanding">
+            ${outstanding.map((o) => `
+              <div class="ov-milestone">
+                <div class="ov-milestone-text">
+                  <strong>${escapeHtml(o.title || "")}</strong>
+                  ${o.detail ? `<span>${escapeHtml(o.detail)}</span>` : ""}
+                </div>
+                <span class="ov-eta">${escapeHtml(o.eta || ov.delivery || "TBC")}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      </div>`;
+    overlay.classList.add("open");
+  }
+
   function close() {
     document.getElementById("modal-overlay").classList.remove("open");
   }
@@ -251,5 +326,5 @@ window.PA_MODAL = (function () {
     if (e.key === "Escape") close();
   });
 
-  return { open, openMatrix, openFunctionalities, openUseCases, close };
+  return { open, openMatrix, openFunctionalities, openUseCases, openOverview, close };
 })();
